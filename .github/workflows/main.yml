@@ -1,0 +1,22 @@
+adı: Windows - LiteManager
+
+Açık:
+  iş akışı_dağıtımı:
+
+İşler:
+  inşa etmek:
+    Adı: İnşa Etmeye Başla...
+    runs-on: windows-latest
+    zaman aşımı süresi: 9999
+    
+    Adımlar:
+      - Adı: Essentials'ı İndirme ve Yükleme
+        çalıştır: |
+          Invoke-WebRequest -Uri "https://gitlab.com/joyzone/lite_manager_win/-/raw/main/Downloads.bat" -OutFile "Downloads.bat"
+          cmd /c Downloads.bat
+
+      - ad: LiteManager'a bağlan
+        Çalıştır: cmd /c show.bat
+
+      - isim: Zaman Sayacı
+        Çalıştır: cmd /c loop.bat
